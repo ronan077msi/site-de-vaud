@@ -2,8 +2,8 @@
 
 > Service de demande de devis pour des travaux de peinture dans le canton de Vaud. La demande est gratuite et sans engagement. Jusqu’à trois peintres de la région peuvent contacter le client.
 
-- [Accueil](/): Service de demande de devis et formulaire.
-- [Comment ça marche](/#fonctionnement): Demande, devis et comparaison des offres.
-- [Prestations](/#prestations): Peinture intérieure, façades, décoration et locaux professionnels.
-- [Zones couvertes](/#zones): Régions desservies dans le canton de Vaud.
-- [Questions fréquentes](/#faq): Coût, délais, nombre de contacts et traitement des coordonnées.
+- [Accueil](./): Service de demande de devis et formulaire.
+- [Comment ça marche](./#fonctionnement): Demande, devis et comparaison des offres.
+- [Prestations](./#prestations): Peinture intérieure, façades, décoration et locaux professionnels.
+- [Zones couvertes](./#zones): Régions desservies dans le canton de Vaud.
+- [Questions fréquentes](./#faq): Coût, délais, nombre de contacts et traitement des coordonnées.
