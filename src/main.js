@@ -164,3 +164,18 @@ window.addEventListener('hashchange', () => openDialog(location.hash.slice(1)));
 openDialog(location.hash.slice(1));
 showStep(0, false);
 form.hidden = false;
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-revealed');
+      revealObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -36px', threshold: 0.15 });
+
+  const viewportHeight = document.documentElement.clientHeight;
+  for (const element of document.querySelectorAll('[data-reveal]')) {
+    if (element.getBoundingClientRect().top >= viewportHeight) revealObserver.observe(element);
+  }
+}

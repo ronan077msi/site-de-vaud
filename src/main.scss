@@ -13,6 +13,11 @@
   --error: #a12e2e;
   --radius: .875rem;
   --section-space: clamp(3.25rem, 7.2vw, 5.5rem);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --motion-press: 140ms;
+  --motion-step: 220ms;
+  --motion-dialog: 260ms;
+  --motion-section: 480ms;
   --bs-body-color: var(--ink);
   --bs-body-bg: var(--surface);
   --bs-border-color: var(--control-border);
@@ -290,8 +295,6 @@ progress {
     overflow-wrap: anywhere;
   }
 
-  &:hover span { background: var(--surface-muted); }
-
   input:checked + span {
     color: var(--accent-strong);
     background: var(--accent-soft);
@@ -300,6 +303,10 @@ progress {
   }
 
   input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .choice:hover input:not(:checked) + span { background: var(--surface-muted); }
 }
 
 .quote-next { margin-top: 1rem; }
@@ -430,4 +437,92 @@ dialog {
   .site-nav { order: 1; width: 100%; gap: .4rem .75rem; font-size: .8rem; }
   .hero { padding-block: 2.5rem; }
   .band-layout { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy,
+  .hero-quote,
+  .is-revealed {
+    animation: enter-section var(--motion-section) var(--ease-out) backwards;
+  }
+
+  .hero-quote { animation-delay: 55ms; }
+
+  .btn,
+  .back-button,
+  .choice span {
+    transition: transform var(--motion-press) var(--ease-out);
+  }
+
+  .btn:active,
+  .back-button:active,
+  .choice:active span { transform: scale(.98); }
+
+  #quote-form > [data-step],
+  #quote-result {
+    transition:
+      opacity var(--motion-step) var(--ease-out),
+      transform var(--motion-step) var(--ease-out);
+  }
+
+  @starting-style {
+    #quote-form > [data-step]:not([hidden]),
+    #quote-result:not([hidden]) {
+      opacity: .65;
+      transform: translateY(6px);
+    }
+  }
+
+  #site-dialog {
+    opacity: 0;
+    transform: scale(.97);
+    transition:
+      opacity var(--motion-dialog) var(--ease-out),
+      transform var(--motion-dialog) var(--ease-out),
+      display var(--motion-dialog) allow-discrete,
+      overlay var(--motion-dialog) allow-discrete;
+
+    &[open] {
+      opacity: 1;
+      transform: none;
+    }
+
+    &::backdrop {
+      opacity: 0;
+      transition:
+        opacity var(--motion-dialog) var(--ease-out),
+        display var(--motion-dialog) allow-discrete,
+        overlay var(--motion-dialog) allow-discrete;
+    }
+
+    &[open]::backdrop { opacity: 1; }
+  }
+
+  @starting-style {
+    #site-dialog[open] {
+      opacity: 0;
+      transform: scale(.97);
+    }
+
+    #site-dialog[open]::backdrop { opacity: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #quote-form > [data-step],
+  #quote-result {
+    transition: opacity var(--motion-press) var(--ease-out);
+  }
+
+  @starting-style {
+    #quote-form > [data-step]:not([hidden]),
+    #quote-result:not([hidden]) { opacity: .88; }
+  }
+}
+
+@keyframes enter-section {
+  from {
+    opacity: .72;
+    transform: translateY(12px);
+  }
 }
