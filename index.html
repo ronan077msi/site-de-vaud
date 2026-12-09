@@ -25,25 +25,28 @@
     </script>
     <script type="module" src="/src/main.js"></script>
   </head>
-  <body>
+  <body id="accueil">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <header class="site-header" id="accueil">
+    <header class="site-header">
       <div class="container header-layout">
         <a class="brand" href="#accueil">
           <span class="brand-mark" aria-hidden="true"><span></span></span>
-          Devis Peinture Vaud
+          <span class="brand-name">Devis Peinture Vaud</span>
         </a>
-        <nav class="site-nav" aria-label="Navigation principale">
+        <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
           <a href="#fonctionnement">Comment ça marche</a>
           <a href="#prestations">Prestations</a>
           <a href="#faq">FAQ</a>
           <a href="#espace-peintres">Espace peintres</a>
         </nav>
         <a class="btn btn-primary header-cta" href="#devis">Devis gratuit</a>
+        <button class="menu-toggle" type="button" aria-label="Menu principal" aria-controls="site-nav" aria-expanded="false" hidden>
+          <span class="menu-toggle-icon" aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
-    <main id="contenu">
+    <main id="contenu" tabindex="-1">
       <section class="hero">
         <div class="container">
           <div class="row align-items-center gy-4 gx-lg-5">
@@ -273,16 +276,53 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-layout">
-        <p>© Devis Peinture Vaud</p>
-        <nav aria-label="Liens de pied de page">
-          <a href="#mentions-legales" data-dialog="mentions-legales">Mentions légales</a>
-          <a href="#conditions-generales" data-dialog="conditions-generales">Conditions générales</a>
-          <a href="#protection-des-donnees" data-dialog="protection-des-donnees">Protection des données</a>
-          <a href="#espace-peintres">Espace peintres</a>
-        </nav>
+      <div class="container">
+        <div class="footer-layout">
+          <div class="footer-brand">
+            <a class="brand" href="#accueil">
+              <span class="brand-mark" aria-hidden="true"><span></span></span>
+              <span class="brand-name">Devis Peinture Vaud</span>
+            </a>
+            <p>Comparez jusqu’à trois devis de peintres dans le canton de Vaud, gratuitement et sans engagement.</p>
+          </div>
+          <nav class="footer-nav" aria-labelledby="footer-service">
+            <h2 id="footer-service">Le service</h2>
+            <ul>
+              <li><a href="#fonctionnement">Comment ça marche</a></li>
+              <li><a href="#prestations">Prestations</a></li>
+              <li><a href="#zones">Zones couvertes</a></li>
+              <li><a href="#faq">Questions fréquentes</a></li>
+              <li><a href="#espace-peintres">Espace peintres</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-nav" aria-labelledby="footer-informations">
+            <h2 id="footer-informations">Informations légales</h2>
+            <ul>
+              <li><a href="#mentions-legales" data-dialog="mentions-legales">Mentions légales</a></li>
+              <li><a href="#conditions-generales" data-dialog="conditions-generales">Conditions générales</a></li>
+              <li><a href="#protection-des-donnees" data-dialog="protection-des-donnees">Protection des données</a></li>
+              <li><button class="footer-cookie-button" id="cookie-preferences" type="button" aria-controls="cookie-banner" hidden>Préférences de cookies</button></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-baseline">
+          <small>© Devis Peinture Vaud</small>
+          <a href="#accueil">Haut de page</a>
+        </div>
       </div>
     </footer>
+
+    <section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
+      <h2 id="cookie-title" tabindex="-1">Préférences de cookies</h2>
+      <p id="cookie-description">Avec votre accord, le pixel Meta nous permet de mesurer les demandes de devis et de diffuser des publicités sur Facebook et Instagram. Un cookie conserve votre choix pendant six mois.</p>
+      <p id="cookie-inactive" hidden>Le reciblage publicitaire est actuellement désactivé sur ce site.</p>
+      <p class="cookie-status" id="cookie-status" hidden></p>
+      <div class="cookie-actions" id="cookie-actions">
+        <button class="btn btn-outline-primary" id="cookie-reject" type="button">Refuser</button>
+        <button class="btn btn-outline-primary" id="cookie-accept" type="button">Accepter</button>
+      </div>
+      <button class="btn btn-outline-primary" id="cookie-close" type="button" hidden>Fermer</button>
+    </section>
 
     <dialog id="site-dialog" aria-labelledby="dialog-title">
       <form method="dialog">
@@ -294,6 +334,6 @@
     <template id="candidature"><h2>Devenir peintre partenaire</h2><p>Les candidatures en ligne ouvriront dès que les coordonnées du service seront disponibles.</p></template>
     <template id="mentions-legales"><h2>Mentions légales</h2><p>La raison sociale, l’adresse et le numéro de téléphone de l’éditeur seront renseignés avant la mise en ligne du service.</p></template>
     <template id="conditions-generales"><h2>Conditions générales</h2><p>Les conditions générales du service seront publiées à son ouverture.</p></template>
-    <template id="protection-des-donnees"><h2>Protection des données</h2><p>Le formulaire transmet les demandes uniquement lorsque le service d’envoi est activé et que vous avez donné votre accord. La politique détaillée sera publiée avant l’ouverture du service.</p></template>
+    <template id="protection-des-donnees"><h2>Protection des données</h2><p>Votre accord à la transmission de votre demande aux peintres est distinct du choix des cookies. Si vous acceptez le reciblage, Meta peut recevoir des données techniques de navigation et des événements liés au parcours de devis. Le site transmet à Meta le type d’événement. Les coordonnées, l’adresse du chantier et les réponses au formulaire sont réservées à la demande de devis. Vous pouvez retirer votre accord dans « Préférences de cookies », en bas de page.</p></template>
   </body>
 </html>
