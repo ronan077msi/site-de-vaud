@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr-CH">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Devis peinture dans le canton de Vaud | Devis Peinture Vaud</title>
+    <meta name="description" content="Demandez gratuitement jusqu’à trois devis de peintres dans le canton de Vaud pour des travaux intérieurs ou extérieurs. Comparez les offres sans engagement.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_CH">
+    <meta property="og:site_name" content="Devis Peinture Vaud">
+    <meta property="og:title" content="Devis peinture dans le canton de Vaud">
+    <meta property="og:description" content="Comparez jusqu’à trois devis de peintres vaudois, gratuitement et sans engagement.">
+    <meta name="theme-color" content="#086b48">
+    <link rel="stylesheet" href="/src/main.scss">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Devis Peinture Vaud",
+        "serviceType": "Mise en relation avec des entreprises de peinture",
+        "provider": { "@type": "Organization", "name": "Devis Peinture Vaud" },
+        "areaServed": { "@type": "AdministrativeArea", "name": "Canton de Vaud" },
+        "description": "Service gratuit de demande de devis auprès de trois peintres vaudois au maximum, sans engagement."
+      }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header" id="accueil">
+      <div class="container header-layout">
+        <a class="brand" href="#accueil">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          Devis Peinture Vaud
+        </a>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="#fonctionnement">Comment ça marche</a>
+          <a href="#prestations">Prestations</a>
+          <a href="#faq">FAQ</a>
+          <a href="#espace-peintres">Espace peintres</a>
+        </nav>
+        <a class="btn btn-primary header-cta" href="#devis">Devis gratuit</a>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <section class="hero">
+        <div class="container">
+          <div class="row align-items-center gy-4 gx-lg-5">
+            <div class="col-lg-6">
+              <p class="hero-kicker">Peintres vérifiés dans tout le canton de Vaud</p>
+              <h1>Recevez jusqu’à 3 devis de peintres vaudois</h1>
+              <p class="hero-intro">Décrivez votre projet de peinture intérieure ou extérieure. Jusqu’à trois peintres de votre région vous contactent, en général sous 48 heures, pour préparer leur offre.</p>
+              <ul class="trust-list hero-trust">
+                <li>100 % gratuit</li>
+                <li>Sans engagement</li>
+                <li>Vos données sont transmises à 3 peintres au maximum</li>
+              </ul>
+            </div>
+            <div class="col-lg-6">
+              <section class="quote-card" id="devis" aria-label="Demande de devis">
+                <noscript><p>Activez JavaScript pour utiliser le questionnaire de demande de devis.</p></noscript>
+                <form id="quote-form" method="post" novalidate hidden>
+                  <div class="step-header">
+                    <p id="step-count">Étape 1 sur 7</p>
+                    <button class="back-button" type="button" id="quote-back" hidden>← Retour</button>
+                  </div>
+                  <progress id="quote-progress" max="7" value="1" aria-label="Progression du questionnaire"></progress>
+
+                  <fieldset data-step>
+                    <legend tabindex="-1">Quel type de bien ?</legend>
+                    <div class="choices">
+                      <label class="choice"><input type="radio" name="property" value="Appartement" required><span>Appartement</span></label>
+                      <label class="choice"><input type="radio" name="property" value="Maison" required><span>Maison</span></label>
+                      <label class="choice"><input type="radio" name="property" value="Immeuble / PPE" required><span>Immeuble / PPE</span></label>
+                      <label class="choice"><input type="radio" name="property" value="Local commercial" required><span>Local commercial</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset data-step hidden>
+                    <legend tabindex="-1">Où se trouvent les travaux ?</legend>
+                    <div class="choices choices-three">
+                      <label class="choice"><input type="radio" name="location" value="Intérieur" required><span>Intérieur</span></label>
+                      <label class="choice"><input type="radio" name="location" value="Extérieur" required><span>Extérieur</span></label>
+                      <label class="choice"><input type="radio" name="location" value="Les deux" required><span>Les deux</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset data-step hidden>
+                    <legend tabindex="-1">Quels travaux ?</legend>
+                    <p class="field-hint" id="works-hint">Plusieurs choix possibles.</p>
+                    <div class="choices" aria-describedby="works-hint">
+                      <label class="choice"><input type="checkbox" name="work" value="Peinture murs et plafonds"><span>Peinture murs et plafonds</span></label>
+                      <label class="choice"><input type="checkbox" name="work" value="Peinture de façade"><span>Peinture de façade</span></label>
+                      <label class="choice"><input type="checkbox" name="work" value="Pose de crépi"><span>Pose de crépi</span></label>
+                      <label class="choice"><input type="checkbox" name="work" value="Papier peint / tapisserie"><span>Papier peint / tapisserie</span></label>
+                      <label class="choice"><input type="checkbox" name="work" value="Boiseries, portes, volets"><span>Boiseries, portes, volets</span></label>
+                      <label class="choice"><input type="checkbox" name="work" value="Enduits décoratifs"><span>Enduits décoratifs</span></label>
+                      <label class="choice"><input type="checkbox" name="work" value="Remise d’appartement"><span>Remise d’appartement</span></label>
+                      <label class="choice"><input type="checkbox" name="work" value="Autre"><span>Autre</span></label>
+                    </div>
+                    <p class="form-feedback" id="works-error" role="alert" hidden>Sélectionnez au moins un type de travaux.</p>
+                  </fieldset>
+                  <fieldset data-step hidden>
+                    <legend tabindex="-1">Quelle surface environ ?</legend>
+                    <div class="choices">
+                      <label class="choice"><input type="radio" name="surface" value="1 à 2 pièces" required><span>1 à 2 pièces</span></label>
+                      <label class="choice"><input type="radio" name="surface" value="3 à 4 pièces" required><span>3 à 4 pièces</span></label>
+                      <label class="choice"><input type="radio" name="surface" value="5 pièces et plus" required><span>5 pièces et plus</span></label>
+                      <label class="choice"><input type="radio" name="surface" value="Façade de maison" required><span>Façade de maison</span></label>
+                      <label class="choice"><input type="radio" name="surface" value="Je ne sais pas" required><span>Je ne sais pas</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset data-step hidden>
+                    <legend tabindex="-1">Quand souhaitez-vous les travaux ?</legend>
+                    <div class="choices">
+                      <label class="choice"><input type="radio" name="timing" value="Dès que possible" required><span>Dès que possible</span></label>
+                      <label class="choice"><input type="radio" name="timing" value="Dans 1 à 3 mois" required><span>Dans 1 à 3 mois</span></label>
+                      <label class="choice"><input type="radio" name="timing" value="Dans plus de 3 mois" required><span>Dans plus de 3 mois</span></label>
+                      <label class="choice"><input type="radio" name="timing" value="Je me renseigne" required><span>Je me renseigne</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset data-step hidden>
+                    <legend tabindex="-1">Adresse du bien à rénover</legend>
+                    <div class="form-fields">
+                      <div>
+                        <label class="form-label" for="street">Rue et numéro</label>
+                        <input class="form-control" id="street" name="street" autocomplete="section-bien address-line1" placeholder="Avenue de la Gare 10" required>
+                      </div>
+                      <div class="address-row">
+                        <div>
+                          <label class="form-label" for="postcode">NPA</label>
+                          <input class="form-control" id="postcode" name="postcode" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="section-bien postal-code" placeholder="1003" required>
+                        </div>
+                        <div>
+                          <label class="form-label" for="city">Localité</label>
+                          <input class="form-control" id="city" name="city" autocomplete="section-bien address-level2" placeholder="Lausanne" required>
+                        </div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset data-step hidden>
+                    <legend tabindex="-1">Où vous envoyer les devis ?</legend>
+                    <p class="field-hint" id="preview-note" hidden>Le formulaire est en mode aperçu. Vos coordonnées restent dans cette page.</p>
+                    <div class="form-fields">
+                      <div>
+                        <label class="form-label" for="full-name">Nom et prénom</label>
+                        <input class="form-control" id="full-name" name="name" autocomplete="name" placeholder="Marie Exemple" required>
+                      </div>
+                      <div>
+                        <label class="form-label" for="phone">Téléphone</label>
+                        <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="079 000 00 00" required>
+                      </div>
+                      <div>
+                        <label class="form-label" for="email">E-mail</label>
+                        <input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="marie@exemple.ch" required>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" id="consent" name="consent" type="checkbox" value="yes" required>
+                        <label class="form-check-label" for="consent">J’accepte que ma demande soit transmise à 3 peintres de ma région au maximum.</label>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <button class="btn btn-primary w-100 quote-next" type="submit" id="quote-next">Continuer</button>
+                  <p class="form-feedback mb-0 mt-3" id="quote-error" role="alert" hidden></p>
+                </form>
+                <div id="quote-result" hidden>
+                  <p class="result-label" id="result-label"></p>
+                  <h2 id="result-title" tabindex="-1"></h2>
+                  <p id="result-message"></p>
+                  <dl class="quote-summary"></dl>
+                  <button class="btn btn-outline-primary" type="button" id="quote-reset">Nouvelle demande</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-spacing" id="fonctionnement" aria-labelledby="how-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="how-title">Comment ça marche</h2>
+            <p>Trois étapes, aucun frais pour vous.</p>
+          </div>
+          <ol class="row g-3 list-unstyled mb-0 how-list">
+            <li class="col-md-4"><div class="info-card">
+              <span class="step-number" aria-hidden="true">1</span>
+              <h3>Décrivez vos travaux</h3>
+              <p>Indiquez les pièces, la surface et le délai souhaité. Le formulaire vous guide en 2 minutes. Vous pourrez partager des photos de votre projet directement avec le peintre.</p>
+            </div></li>
+            <li class="col-md-4"><div class="info-card">
+              <span class="step-number" aria-hidden="true">2</span>
+              <h3>Recevez jusqu’à 3 devis</h3>
+              <p>Des peintres vérifiés de votre région vous contactent généralement sous 48 heures pour établir leur offre détaillée.</p>
+            </div></li>
+            <li class="col-md-4"><div class="info-card">
+              <span class="step-number" aria-hidden="true">3</span>
+              <h3>Comparez et choisissez</h3>
+              <p>Vous choisissez librement le peintre qui vous convient. Vous pouvez décliner toutes les offres et laisser un avis après le chantier.</p>
+            </div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section-spacing section-tint" id="prestations" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-heading"><h2 id="services-title">Tous vos travaux de peinture</h2></div>
+          <ul class="row g-3 list-unstyled mb-0">
+            <li class="col-sm-6 col-lg-3"><div class="info-card"><h3>Peinture intérieure</h3><p>Murs, plafonds, cages d’escalier, appartements et maisons.</p></div></li>
+            <li class="col-sm-6 col-lg-3"><div class="info-card"><h3>Remise d’appartement</h3><p>Rafraîchissement avant l’état des lieux de sortie.</p></div></li>
+            <li class="col-sm-6 col-lg-3"><div class="info-card"><h3>Façades et crépi</h3><p>Rénovation de façades, crépis et avant-toits, échafaudage compris.</p></div></li>
+            <li class="col-sm-6 col-lg-3"><div class="info-card"><h3>Boiseries et volets</h3><p>Portes, fenêtres, volets, balcons et barrières.</p></div></li>
+            <li class="col-sm-6 col-lg-3"><div class="info-card"><h3>Papier peint et décoration</h3><p>Pose de papier peint, enduits décoratifs et effets de matière.</p></div></li>
+            <li class="col-sm-6 col-lg-3"><div class="info-card"><h3>Locaux professionnels</h3><p>Bureaux, commerces, cabinets et immeubles de rendement.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="section-spacing">
+        <div class="container">
+          <div class="row g-4 gx-lg-5">
+            <section class="col-lg-6" aria-labelledby="verification-title">
+              <h2 id="verification-title">Des peintres vérifiés</h2>
+              <p>Chaque peintre est contrôlé avant de recevoir vos demandes. Ses clients peuvent ensuite laisser un avis après chaque chantier.</p>
+              <ul class="trust-list">
+                <li>Entreprise inscrite au registre du commerce, avec un numéro IDE</li>
+                <li>Assurance responsabilité civile valable</li>
+                <li>CFC de peintre ou expérience prouvée</li>
+                <li>Avis clients vérifiés, publiés sans filtre</li>
+              </ul>
+            </section>
+            <section class="col-lg-6" id="zones" aria-labelledby="zones-title">
+              <h2 id="zones-title">Partout dans le canton de Vaud</h2>
+              <ul class="area-list">
+                <li>Lausanne</li><li>Morges</li><li>Nyon et La Côte</li><li>Vevey et Montreux</li>
+                <li>Yverdon-les-Bains</li><li>Nord vaudois</li><li>Broye</li><li>Gros-de-Vaud</li>
+                <li>Chablais vaudois</li><li>Lavaux</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <section class="partner-band" id="espace-peintres" aria-labelledby="partners-title">
+        <div class="container band-layout">
+          <div>
+            <h2 id="partners-title">Vous êtes peintre dans le canton de Vaud ?</h2>
+            <p>Recevez des demandes de clients de votre région, sans démarchage. Chaque demande est partagée avec 3 peintres au maximum. Les 3 premiers mois sont offerts.</p>
+          </div>
+          <a class="btn btn-light" href="#candidature" data-dialog="candidature">Devenir peintre partenaire</a>
+        </div>
+      </section>
+
+      <section class="section-spacing" id="faq" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-heading"><h2 id="faq-title">Questions fréquentes</h2></div>
+          <div class="faq-list">
+            <article class="info-card"><h3>Le service est-il vraiment gratuit ?</h3><p>Oui. La demande et les devis sont gratuits et sans engagement pour les clients. Les peintres partenaires financent le service.</p></article>
+            <article class="info-card"><h3>Combien de peintres vont me contacter ?</h3><p>Trois peintres au maximum peuvent vous contacter. Ils travaillent tous dans votre région.</p></article>
+            <article class="info-card"><h3>En combien de temps vais-je recevoir les devis ?</h3><p>Les peintres vous contactent en général sous 48 heures. Pour établir un devis précis, une visite sur place est souvent nécessaire.</p></article>
+            <article class="info-card"><h3>Que deviennent mes données ?</h3><p>Vos coordonnées sont transmises uniquement aux peintres sélectionnés pour votre demande, avec votre accord.</p></article>
+            <article class="info-card"><h3>Dois-je accepter un des devis ?</h3><p>Vous comparez librement les offres et pouvez toutes les décliner.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="quote-band" aria-labelledby="contact-title">
+        <div class="container text-center">
+          <h2 id="contact-title">Votre projet de peinture commence ici</h2>
+          <p>Décrivez vos travaux en 2 minutes pour demander jusqu’à 3 devis gratuits.</p>
+          <a class="btn btn-light" href="#devis">Demander mes devis gratuits</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-layout">
+        <p>© Devis Peinture Vaud</p>
+        <nav aria-label="Liens de pied de page">
+          <a href="#mentions-legales" data-dialog="mentions-legales">Mentions légales</a>
+          <a href="#conditions-generales" data-dialog="conditions-generales">Conditions générales</a>
+          <a href="#protection-des-donnees" data-dialog="protection-des-donnees">Protection des données</a>
+          <a href="#espace-peintres">Espace peintres</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog id="site-dialog" aria-labelledby="dialog-title">
+      <form method="dialog">
+        <button type="submit" class="btn-close" aria-label="Fermer"></button>
+      </form>
+      <h2 id="dialog-title" tabindex="-1"></h2>
+      <p id="dialog-copy"></p>
+    </dialog>
+    <template id="candidature"><h2>Devenir peintre partenaire</h2><p>Les candidatures en ligne ouvriront dès que les coordonnées du service seront disponibles.</p></template>
+    <template id="mentions-legales"><h2>Mentions légales</h2><p>La raison sociale, l’adresse et le numéro de téléphone de l’éditeur seront renseignés avant la mise en ligne du service.</p></template>
+    <template id="conditions-generales"><h2>Conditions générales</h2><p>Les conditions générales du service seront publiées à son ouverture.</p></template>
+    <template id="protection-des-donnees"><h2>Protection des données</h2><p>Le formulaire transmet les demandes uniquement lorsque le service d’envoi est activé et que vous avez donné votre accord. La politique détaillée sera publiée avant l’ouverture du service.</p></template>
+  </body>
+</html>

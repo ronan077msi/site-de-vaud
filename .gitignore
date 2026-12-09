@@ -1,0 +1,6 @@
+node_modules/
+dist/
+
+# Export Acrobat utilisé comme référence locale
+/page.html
+/page_files/
