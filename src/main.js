@@ -1,4 +1,5 @@
 import { trackRetargeting } from './consent.js';
+import copy from './messages.js';
 
 const form = document.querySelector('#quote-form');
 const steps = [...form.querySelectorAll('[data-step]')];
@@ -12,8 +13,9 @@ const submitError = document.querySelector('#quote-error');
 const result = document.querySelector('#quote-result');
 const resultTitle = document.querySelector('#result-title');
 const summary = result.querySelector('.quote-summary');
+const review = document.querySelector('#quote-review-summary');
 const endpoint = import.meta.env.VITE_QUOTE_ENDPOINT?.trim();
-const submitLabel = endpoint ? 'Recevoir mes devis gratuits' : 'Voir mon récapitulatif';
+const submitLabel = endpoint ? copy.submit : copy.preview;
 let currentStep = 0;
 let submitting = false;
 
@@ -23,11 +25,12 @@ function showStep(index, moveFocus = true) {
     step.hidden = position !== index;
   });
   const isLast = index === steps.length - 1;
-  count.textContent = `Étape ${index + 1} sur ${steps.length}`;
+  count.textContent = copy.step(index + 1, steps.length);
   progress.value = index + 1;
   back.hidden = index === 0;
-  next.textContent = isLast ? submitLabel : 'Continuer';
-  previewNote.hidden = Boolean(endpoint) || !isLast;
+  next.textContent = isLast ? submitLabel : copy.next[index];
+  if (isLast) renderSummary(review);
+  previewNote.hidden = Boolean(endpoint);
   worksError.hidden = true;
   submitError.hidden = true;
   if (moveFocus) steps[index].querySelector('legend').focus();
@@ -42,39 +45,57 @@ function validateStep(step) {
   }
 
   for (const input of step.querySelectorAll('input')) {
+    input.setCustomValidity('');
     if (input.name === 'phone' && input.value) {
       const digits = input.value.replace(/\D/g, '');
       const valid = /^\+?[\d\s().-]+$/.test(input.value) && digits.length >= 9 && digits.length <= 15;
-      input.setCustomValidity(valid ? '' : 'Saisissez un numéro de téléphone valide.');
+      if (!valid) input.setCustomValidity(copy.phone);
     } else if (input.required && input.type === 'text' && input.value && !input.value.trim()) {
-      input.setCustomValidity('Veuillez remplir ce champ.');
+      input.setCustomValidity(copy.required);
+    } else if (input.validity.valueMissing) {
+      const isChoice = input.type === 'radio' || input.type === 'checkbox';
+      input.setCustomValidity(isChoice ? copy.selection : copy.required);
+    } else if (input.validity.typeMismatch) {
+      input.setCustomValidity(copy.email);
+    } else if (input.validity.patternMismatch && input.name === 'postcode') {
+      input.setCustomValidity(copy.postcode);
     }
     if (!input.reportValidity()) return false;
   }
   return true;
 }
 
-function showResult(data) {
-  document.querySelector('#result-label').textContent = endpoint ? 'Demande envoyée' : 'Aperçu de la demande';
-  resultTitle.textContent = endpoint ? 'Merci, votre demande est envoyée' : 'Votre demande est prête';
-  document.querySelector('#result-message').textContent = endpoint
-    ? 'Jusqu’à 3 peintres de votre région vous contacteront, en général sous 48 heures.'
-    : 'Cet aperçu reste dans votre navigateur. Aucune demande n’a été envoyée.';
-
+function renderSummary(target) {
+  const choiceLabels = name => Array.from(
+    form.querySelectorAll(`[name="${name}"]:checked + span`),
+    label => label.textContent,
+  ).join(', ');
+  const street = form.elements.street.value.trim();
+  const postcode = form.elements.postcode.value.trim();
+  const city = form.elements.city.value.trim();
   const rows = [
-    ['Bien', `${data.property} · ${data.location} · ${data.surface}`],
-    ['Travaux', data.work.join(', ')],
-    ['Adresse', `${data.street}, ${data.postcode} ${data.city}`],
-    ['Délai', data.timing],
+    [copy.summary.property, ['property', 'location', 'surface'].map(choiceLabels).join(' · ')],
+    [copy.summary.work, choiceLabels('work')],
+    [copy.summary.address, [street, `${postcode} ${city}`].filter(Boolean).join(', ')],
+    [copy.summary.timing, choiceLabels('timing')],
   ];
-  summary.replaceChildren();
+  target.replaceChildren();
   for (const [label, value] of rows) {
     const term = document.createElement('dt');
     const description = document.createElement('dd');
     term.textContent = label;
     description.textContent = value;
-    summary.append(term, description);
+    target.append(term, description);
   }
+}
+
+function showResult() {
+  document.querySelector('#result-label').textContent = endpoint ? copy.sentLabel : copy.previewLabel;
+  resultTitle.textContent = endpoint ? copy.sentTitle : copy.previewTitle;
+  document.querySelector('#result-message').textContent = endpoint ? copy.sentMessage : copy.previewMessage;
+  renderSummary(summary);
+  review.replaceChildren();
+  review.parentElement.open = false;
   form.reset();
   form.hidden = true;
   result.hidden = false;
@@ -82,6 +103,7 @@ function showResult(data) {
 }
 
 back.addEventListener('click', () => showStep(currentStep - 1));
+document.querySelector('#quote-edit').addEventListener('click', () => showStep(0));
 form.addEventListener('input', event => {
   event.target.setCustomValidity('');
   if (event.target.name === 'work') worksError.hidden = true;
@@ -102,7 +124,7 @@ form.addEventListener('submit', async event => {
   data.consent = fields.has('consent');
 
   if (!endpoint) {
-    showResult(data);
+    showResult();
     return;
   }
 
@@ -110,7 +132,7 @@ form.addEventListener('submit', async event => {
   steps[currentStep].disabled = true;
   next.disabled = true;
   back.disabled = true;
-  next.textContent = 'Envoi en cours…';
+  next.textContent = copy.sending;
   form.setAttribute('aria-busy', 'true');
   submitError.hidden = true;
 
@@ -122,9 +144,9 @@ form.addEventListener('submit', async event => {
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     trackRetargeting('Lead');
-    showResult(data);
+    showResult();
   } catch {
-    submitError.textContent = 'L’envoi n’a pas été confirmé. Vos réponses sont conservées sur cette page.';
+    submitError.textContent = copy.submitError;
     submitError.hidden = false;
   } finally {
     submitting = false;
@@ -151,7 +173,7 @@ function openDialog(id) {
   const template = document.getElementById(id);
   if (!(template instanceof HTMLTemplateElement)) return false;
   dialogTitle.textContent = template.content.querySelector('h2').textContent;
-  dialogCopy.textContent = template.content.querySelector('p').textContent;
+  dialogCopy.textContent = Array.from(template.content.querySelectorAll('p'), paragraph => paragraph.textContent).join('\n\n');
   if (!dialog.open) dialog.showModal();
   dialogTitle.focus();
   return true;
@@ -172,6 +194,9 @@ form.hidden = false;
 const siteHeader = document.querySelector('.site-header');
 const navigation = document.querySelector('#site-nav');
 const menuToggle = siteHeader.querySelector('.menu-toggle');
+const languageSwitcher = siteHeader.querySelector('.language-switcher');
+const languageButton = languageSwitcher.querySelector('summary');
+const languageLinks = languageSwitcher.querySelectorAll('[data-language]');
 const wideNavigation = matchMedia('(min-width: 992px)');
 
 function setMenuOpen(open) {
@@ -181,6 +206,7 @@ function setMenuOpen(open) {
 
 menuToggle.addEventListener('click', () => {
   const open = !siteHeader.hasAttribute('data-menu-open');
+  if (open) languageSwitcher.open = false;
   setMenuOpen(open);
   if (open) navigation.querySelector('a').focus({ preventScroll: true });
 });
@@ -204,13 +230,20 @@ siteHeader.addEventListener('focusout', event => {
 });
 
 document.addEventListener('click', event => {
+  if (!languageSwitcher.contains(event.target)) languageSwitcher.open = false;
   if (siteHeader.hasAttribute('data-menu-open') && !siteHeader.contains(event.target)) {
     setMenuOpen(false);
   }
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !siteHeader.hasAttribute('data-menu-open')) return;
+  if (event.key !== 'Escape') return;
+  if (languageSwitcher.open) {
+    languageSwitcher.open = false;
+    languageButton.focus({ preventScroll: true });
+    return;
+  }
+  if (!siteHeader.hasAttribute('data-menu-open')) return;
   setMenuOpen(false);
   menuToggle.focus({ preventScroll: true });
 });
@@ -224,6 +257,30 @@ wideNavigation.addEventListener('change', event => {
 
 menuToggle.hidden = false;
 siteHeader.setAttribute('data-menu-ready', '');
+
+languageSwitcher.addEventListener('toggle', () => {
+  if (languageSwitcher.open) setMenuOpen(false);
+});
+
+languageSwitcher.addEventListener('focusout', event => {
+  if (event.relatedTarget && !languageSwitcher.contains(event.relatedTarget)) languageSwitcher.open = false;
+});
+
+function updateLanguageLinks() {
+  const hash = document.getElementById(location.hash.slice(1)) ? location.hash : '';
+  for (const link of languageLinks) link.hash = hash;
+}
+
+languageSwitcher.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (!event.target.closest('[aria-current="page"]')) return;
+  event.preventDefault();
+  languageSwitcher.open = false;
+  languageButton.focus({ preventScroll: true });
+});
+
+window.addEventListener('hashchange', updateLanguageLinks);
+updateLanguageLinks();
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const revealObserver = new IntersectionObserver(entries => {

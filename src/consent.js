@@ -1,3 +1,5 @@
+import copy from './messages.js';
+
 const configuredPixel = import.meta.env.VITE_META_PIXEL_ID?.trim() ?? '';
 const pixelId = /^\d+$/.test(configuredPixel) ? configuredPixel : '';
 const cookieName = 'vaud_cookie_preferences';
@@ -145,9 +147,7 @@ function savePreference(next) {
 
 function showBanner(moveFocus = false) {
   status.hidden = !pixelId || !preference;
-  status.textContent = preference === 'accepted'
-    ? 'Choix actuel : reciblage accepté.'
-    : 'Choix actuel : reciblage refusé.';
+  status.textContent = preference === 'accepted' ? copy.cookiesAccepted : copy.cookiesRejected;
   banner.hidden = false;
   preferencesButton.setAttribute('aria-expanded', 'true');
   if (moveFocus) heading.focus({ preventScroll: true });
